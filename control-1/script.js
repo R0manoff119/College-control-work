@@ -1,51 +1,87 @@
-let number = 0;
 
-function changeNumber() {
-    number += 1;
-    document.getElementById("number").innerHTML = "Количество: " + number;
+let turn = "X";
+let end = false;
+
+let a = document.getElementById("a");
+let b = document.getElementById("b");
+let c = document.getElementById("c");
+let d = document.getElementById("d");
+let e = document.getElementById("e");
+let f = document.getElementById("f");
+let g = document.getElementById("g");
+let h = document.getElementById("h");
+let i = document.getElementById("i");
+
+let turnText = document.getElementById("turn");
+let winText = document.getElementById("win");
+let newGame = document.getElementById("new");
+
+a.onclick = function() { move(a); };
+b.onclick = function() { move(b); };
+c.onclick = function() { move(c); };
+d.onclick = function() { move(d); };
+e.onclick = function() { move(e); };
+f.onclick = function() { move(f); };
+g.onclick = function() { move(g); };
+h.onclick = function() { move(h); };
+i.onclick = function() { move(i); };
+
+function move(cell) {
+    if (cell.innerHTML == "" && end == false) {
+        cell.innerHTML = turn;
+
+        check();
+
+        if (end == false) {
+            if (turn == "X") {
+                turn = "O";
+            } else {
+                turn = "X";
+            }
+
+            turnText.innerHTML = "Ход: " + turn;
+        }
+    }
 }
 
-document.onkeydown = function(event) {
-    document.getElementById("keyboard").innerHTML = "Нажата клавиша: " + event.key;
-};
+function check() {
+    if (a.innerHTML == turn && b.innerHTML == turn && c.innerHTML == turn ||
+        d.innerHTML == turn && e.innerHTML == turn && f.innerHTML == turn ||
+        g.innerHTML == turn && h.innerHTML == turn && i.innerHTML == turn ||
+        a.innerHTML == turn && d.innerHTML == turn && g.innerHTML == turn ||
+        b.innerHTML == turn && e.innerHTML == turn && h.innerHTML == turn ||
+        c.innerHTML == turn && f.innerHTML == turn && i.innerHTML == turn ||
+        a.innerHTML == turn && e.innerHTML == turn && i.innerHTML == turn ||
+        c.innerHTML == turn && e.innerHTML == turn && g.innerHTML == turn) {
 
-let player = document.getElementById("player");
-let posX = 0;
-let posY = 0;
-
-document.onkeydown = function(event) {
-    document.getElementById("keyboard").innerHTML = "Нажата клавиша: " + event.key;
-
-    switch (event.key) {
-        case "ArrowUp":
-            posY -= 10;
-            break;
-        case "ArrowDown":
-            posY += 10;
-            break;
-        case "ArrowLeft":
-            posX -= 10;
-            break;
-        case "ArrowRight":
-            posX += 10;
-            break;
+        winText.innerHTML = "Победил: " + turn;
+        end = true;
     }
 
-    posX = Math.max(0, Math.min(posX, 310));
-    posY = Math.max(0, Math.min(posY, 310));
+    if (a.innerHTML != "" && b.innerHTML != "" && c.innerHTML != "" &&
+        d.innerHTML != "" && e.innerHTML != "" && f.innerHTML != "" &&
+        g.innerHTML != "" && h.innerHTML != "" && i.innerHTML != "" &&
+        end == false) {
 
-    player.style.left = posX + "px";
-    player.style.top = posY + "px";
-};
-
-function clearAll() {
-    number = 0;
-    posX = 0;
-    posY = 0;
-
-    document.getElementById("number").innerHTML = "Количество: 0";
-    document.getElementById("keyboard").innerHTML = "Клавиша не нажата";
-
-    player.style.left = "0px";
-    player.style.top = "0px";
+        winText.innerHTML = "Ничья!";
+        end = true;
+    }
 }
+
+newGame.onclick = function() {
+    a.innerHTML = "";
+    b.innerHTML = "";
+    c.innerHTML = "";
+    d.innerHTML = "";
+    e.innerHTML = "";
+    f.innerHTML = "";
+    g.innerHTML = "";
+    h.innerHTML = "";
+    i.innerHTML = "";
+
+    turn = "X";
+    end = false;
+
+    turnText.innerHTML = "Ход: X";
+    winText.innerHTML = "";
+};
