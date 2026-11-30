@@ -1,31 +1,33 @@
+
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Практика JavaScript</title>
+    <title>Крестики-нолики</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Практическая работа</h1>
+    <h1>Крестики-нолики</h1>
 
-    <h2>Счётчик</h2>
-    <p id="number">Количество: 0</p>
-    <button onclick="changeNumber()">Нажать</button>
+    <h2 id="turn">Ход: X</h2>
 
-    <h2>Изменение цвета</h2>
-    <div id="box"></div>
-
-    <h2>Клавиатура</h2>
-    <p id="keyboard">Клавиша не нажата</p>
-
-    <h2>Перемещение квадрата</h2>
-    <div id="field">
-        <div id="player"></div>
+    <div class="field">
+        <button id="a"></button>
+        <button id="b"></button>
+        <button id="c"></button>
+        <button id="d"></button>
+        <button id="e"></button>
+        <button id="f"></button>
+        <button id="g"></button>
+        <button id="h"></button>
+        <button id="i"></button>
     </div>
 
-    <button onclick="clearAll()">Очистить</button>
+    <h2 id="win"></h2>
+
+    <button id="new">Новая игра</button>
 
     <script src="script.js"></script>
+
 </body>
 </html>
