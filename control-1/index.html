@@ -5,77 +5,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Мой сайт</title>
+    <title>Добро рядом</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .a {
+            position: absolute;
+            z-index: 2;
+            top: 180px;
+            right: 20px;
+            width: 280px;
+        }
+
+        .b {
+            position: absolute;
+            z-index: 2;
+            top: 430px;
+            right: 20px;
+            width: 280px;
+        }
+
+        .c {
+            min-height: 250px;
+        }
+    </style>
 </head>
 
-<body>
+<body class="bg-light">
 
     <!-- Меню -->
-    <nav class="navbar navbar-dark bg-dark">
+    <nav class="navbar navbar-dark bg-success">
         <div class="container">
-
-            <a class="navbar-brand" href="#">Мой сайт</a>
-
-            <div>
-                <a class="nav-link text-white" href="#a">Главная</a>
-                <a class="nav-link text-white" href="#b">О нас</a>
-                <a class="nav-link text-white" href="#c">Контакты</a>
-            </div>
-
+            <a class="navbar-brand" href="#">Добро рядом ❤️</a>
+            <span class="text-white">Благотворительный фонд</span>
         </div>
     </nav>
 
 
     <!-- Главная -->
-    <div id="a" class="container text-center py-5">
+    <div class="container py-5">
 
-        <h1>Добро пожаловать!</h1>
-
-        <p>Это мой первый сайт с использованием Bootstrap.</p>
-
-        <button class="btn btn-primary">Подробнее</button>
-
-    </div>
-
-
-    <!-- О нас -->
-    <div id="b" class="container py-5">
-
-        <h2 class="text-center mb-4">О нас</h2>
+        <h1 class="text-center mb-4">Поможем тем, кто нуждается!</h1>
 
         <div class="row">
 
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body text-center">
-                        <h5>Разработка</h5>
-                        <p>Создание сайтов.</p>
-                        <button class="btn btn-primary">Подробнее</button>
+            <!-- Сбор -->
+            <div class="col-md-8">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body c">
+
+                        <h3>Помощь нуждающимся семьям</h3>
+
+                        <p>
+                            Мы собираем средства для поддержки семей,
+                            оказавшихся в трудной жизненной ситуации.
+                        </p>
+
+                        <h5>Необходимо собрать: 500 000 ₽</h5>
+
+                        <h5>Уже собрано: 125 000 ₽</h5>
+
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-success"
+                                 style="width: 25%">
+                                25%
+                            </div>
+                        </div>
+
+                        <button class="btn btn-success">
+                            Помочь сейчас
+                        </button>
+
                     </div>
+
                 </div>
+
             </div>
 
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body text-center">
-                        <h5>Дизайн</h5>
-                        <p>Красивое оформление.</p>
-                        <button class="btn btn-primary">Подробнее</button>
-                    </div>
-                </div>
-            </div>
 
+            <!-- Дополнительная информация -->
             <div class="col-md-4">
+
                 <div class="card">
-                    <div class="card-body text-center">
-                        <h5>Поддержка</h5>
-                        <p>Помощь пользователям.</p>
-                        <button class="btn btn-primary">Подробнее</button>
+                    <div class="card-body">
+
+                        <h5>Наши цели</h5>
+
+                        <p>Помощь детям</p>
+                        <p>Поддержка семей</p>
+                        <p>Покупка продуктов</p>
+
                     </div>
                 </div>
+
             </div>
 
         </div>
@@ -83,35 +108,64 @@
     </div>
 
 
-    <!-- Контакты -->
-    <div id="c" class="container py-5">
+    <!-- Баннер 1 -->
+    <div class="a">
+        <div class="card border-danger shadow">
 
-        <h2 class="text-center mb-4">Контакты</h2>
+            <div class="card-header bg-danger text-white">
+                РЕКЛАМА
+            </div>
 
-        <div class="mx-auto" style="max-width: 400px;">
+            <div class="card-body text-center">
 
-            <input type="text" class="form-control mb-3" placeholder="Имя">
+                <h4>КОНТРАКТНАЯ СЛУЖБА</h4>
 
-            <input type="email" class="form-control mb-3" placeholder="Почта">
+                <p>Твой шанс изменить жизнь!</p>
 
-            <textarea class="form-control mb-3" placeholder="Сообщение"></textarea>
+                <button class="btn btn-danger">
+                    Подробнее
+                </button>
 
-            <button class="btn btn-success w-100">Отправить</button>
+            </div>
 
         </div>
+    </div>
 
+
+    <!-- Баннер 2 -->
+    <div class="b">
+        <div class="card border-danger shadow">
+
+            <div class="card-header bg-danger text-white">
+                РЕКЛАМА
+            </div>
+
+            <div class="card-body text-center">
+
+                <h4>СЛУЖБА ПО КОНТРАКТУ</h4>
+
+                <p>Узнай о возможностях!</p>
+
+                <button class="btn btn-danger">
+                    Узнать больше
+                </button>
+
+            </div>
+
+        </div>
     </div>
 
 
     <!-- Подвал -->
-    <footer class="bg-dark text-white text-center p-3">
+    <footer class="bg-dark text-white text-center p-4 mt-5">
 
-        <p class="mb-0">Мой сайт 2026</p>
+        <p>© 2026 Добро рядом</p>
+
+        <p class="mb-0">Вместе мы можем больше ❤️</p>
 
     </footer>
 
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
