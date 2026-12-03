@@ -4,443 +4,252 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Добро рядом — Благотворительный фонд</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TECH STORE — Магазин электроники</title>
 
     <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #f5f6f7;
-        }
-
-        .a {
-            position: absolute;
-            top: 100px;
-            right: 3%;
-            width: 430px;
-            z-index: 5;
-        }
-
-        .b {
-            position: absolute;
-            top: 530px;
-            right: 5%;
-            width: 400px;
-            z-index: 5;
-        }
-
-        .a img, .b img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-        }
-
-        .c {
-            height: 300px;
-            object-fit: cover;
-        }
-
-        .main {
-            position: relative;
-            min-height: 1000px;
-        }
-
-        .photo {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-        }
-
-        @media (max-width: 768px) {
-            .a, .b {
-                position: relative;
-                top: auto;
-                right: auto;
-                width: 100%;
-                margin-top: 20px;
-            }
-
-            .main {
-                min-height: auto;
-            }
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <!-- Шапка -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
-        <div class="container">
+<!-- Шапка -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
 
-            <a class="navbar-brand fw-bold fs-4" href="#">
-                ❤️ Добро рядом
-            </a>
+        <a class="navbar-brand fw-bold" href="#">TECH STORE</a>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="menu">
-
-                <ul class="navbar-nav ms-auto">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#a">Главная</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#b">Наши сборы</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#c">О фонде</a>
-                    </li>
-
-                </ul>
-
-            </div>
-
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#catalog">Каталог</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">О нас</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacts">Контакты</a>
+                </li>
+            </ul>
         </div>
-    </nav>
+
+    </div>
+</nav>
 
 
-    <!-- Главный экран -->
-    <div id="a" class="container mt-4">
+<!-- Баннер -->
+<div class="container mt-4">
+    <div class="bg-primary text-white rounded p-5 text-center">
 
-        <div class="bg-white rounded shadow-sm p-4">
+        <h1 class="display-4 fw-bold">TECH STORE</h1>
 
-            <div class="row align-items-center">
+        <p class="lead">Современная техника по доступным ценам!</p>
 
-                <div class="col-md-7">
+        <a href="#catalog" class="btn btn-light btn-lg">Перейти в каталог</a>
 
-                    <h1 class="fw-bold">
-                        Вместе мы можем помочь!
-                    </h1>
+    </div>
+</div>
 
-                    <p class="text-secondary fs-5">
-                        Каждый вклад имеет значение.
-                        Помогайте людям, которым сейчас нужна поддержка.
-                    </p>
 
-                    <a href="#b" class="btn btn-success btn-lg">
-                        Помочь нуждающимся
-                    </a>
+<!-- Категории -->
+<div class="container mt-5">
 
-                </div>
+    <h2 class="text-center mb-4">Наши категории</h2>
 
-                <div class="col-md-5">
+    <div class="row text-center">
 
-                    <!-- КАРТИНКА ГЛАВНОГО ЭКРАНА -->
-                    <img src="images/main.jpg"
-                         class="img-fluid rounded photo"
-                         alt="Благотворительная помощь">
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h4>Смартфоны</h4>
+                <p>Современные мобильные устройства</p>
+            </div>
+        </div>
 
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h4>Ноутбуки</h4>
+                <p>Для работы, учёбы и игр</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h4>Аксессуары</h4>
+                <p>Всё необходимое для техники</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Каталог -->
+<div class="container mt-5" id="catalog">
+
+    <h2 class="text-center mb-4">Популярные товары</h2>
+
+    <div class="row">
+
+        <!-- Товар 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Smartphone" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Samsung Galaxy</h5>
+                    <p class="card-text">Современный смартфон с отличной камерой.</p>
+                    <h4>24 990 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
                 </div>
 
             </div>
+        </div>
 
+        <!-- Товар 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Laptop" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Игровой ноутбук</h5>
+                    <p class="card-text">Мощный ноутбук для игр и работы.</p>
+                    <h4>89 990 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Товар 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Headphones" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Беспроводные наушники</h5>
+                    <p class="card-text">Качественный звук и удобная посадка.</p>
+                    <h4>5 490 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Товар 4 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Keyboard" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Игровая клавиатура</h5>
+                    <p class="card-text">Удобная клавиатура с подсветкой.</p>
+                    <h4>3 990 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Товар 5 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Mouse" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Игровая мышь</h5>
+                    <p class="card-text">Точная и удобная компьютерная мышь.</p>
+                    <h4>1 990 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Товар 6 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="https://placehold.co/400x250?text=Monitor" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">Игровой монитор</h5>
+                    <p class="card-text">Большой экран с высокой частотой обновления.</p>
+                    <h4>19 990 ₽</h4>
+                    <button class="btn btn-primary w-100">Купить</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Преимущества -->
+<div class="container mt-5" id="about">
+
+    <h2 class="text-center mb-4">Почему выбирают нас?</h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-3">
+            <h4>🚚 Быстрая доставка</h4>
+            <p>Доставляем товары по всей России.</p>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <h4>💳 Удобная оплата</h4>
+            <p>Несколько способов оплаты.</p>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <h4>⭐ Гарантия качества</h4>
+            <p>Гарантия на всю продукцию.</p>
         </div>
 
     </div>
 
+</div>
 
-    <!-- Основная часть -->
-    <div class="container mt-5 main">
 
-        <div class="row">
+<!-- Контакты -->
+<div class="container mt-5 mb-5 text-center" id="contacts">
 
-            <!-- Левая колонка -->
-            <div class="col-lg-8">
+    <h2>Контакты</h2>
 
-                <h2 class="fw-bold mb-4">Наши сборы</h2>
+    <p>Телефон: +7 (900) 123-45-67</p>
+    <p>Email: techstore@mail.ru</p>
+    <p>Адрес: г. Калининград, Россия</p>
 
-                <!-- Сбор 1 -->
-                <div id="b" class="card shadow-sm mb-4">
+    <button class="btn btn-outline-primary">Связаться с нами</button>
 
-                    <!-- КАРТИНКА СБОРА -->
-                    <img src="images/help1.jpg"
-                         class="card-img-top c"
-                         alt="Помощь нуждающимся">
+</div>
 
-                    <div class="card-body p-4">
 
-                        <span class="badge bg-success mb-2">
-                            Активный сбор
-                        </span>
+<!-- Подвал -->
+<footer class="bg-dark text-white text-center p-4">
 
-                        <h3>Помощь нуждающимся семьям</h3>
+    <h5>TECH STORE</h5>
 
-                        <p class="text-secondary">
-                            Собираем средства для покупки продуктов,
-                            одежды и предметов первой необходимости
-                            для семей, оказавшихся в трудной ситуации.
-                        </p>
+    <p>© 2026 TECH STORE. Все права защищены.</p>
 
-                        <div class="d-flex justify-content-between">
+</footer>
 
-                            <span>Собрано</span>
-                            <strong>125 000 ₽</strong>
 
-                        </div>
-
-                        <div class="progress mt-2 mb-3" style="height: 20px;">
-
-                            <div class="progress-bar bg-success"
-                                 style="width: 25%">
-                                25%
-                            </div>
-
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-3">
-
-                            <span class="text-secondary">
-                                Цель сбора
-                            </span>
-
-                            <strong>500 000 ₽</strong>
-
-                        </div>
-
-                        <button class="btn btn-success btn-lg w-100">
-                            Помочь сейчас
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Сбор 2 -->
-                <div class="card shadow-sm mb-4">
-
-                    <!-- КАРТИНКА СБОРА -->
-                    <img src="images/help2.jpg"
-                         class="card-img-top c"
-                         alt="Благотворительная акция">
-
-                    <div class="card-body p-4">
-
-                        <span class="badge bg-warning text-dark mb-2">
-                            Сбор продолжается
-                        </span>
-
-                        <h3>Поддержка детских учреждений</h3>
-
-                        <p class="text-secondary">
-                            Помогаем приобретать необходимые вещи,
-                            учебные материалы и оборудование.
-                        </p>
-
-                        <div class="d-flex justify-content-between">
-
-                            <span>Собрано</span>
-                            <strong>80 000 ₽</strong>
-
-                        </div>
-
-                        <div class="progress mt-2 mb-3" style="height: 20px;">
-
-                            <div class="progress-bar bg-success"
-                                 style="width: 40%">
-                                40%
-                            </div>
-
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-3">
-
-                            <span class="text-secondary">
-                                Цель сбора
-                            </span>
-
-                            <strong>200 000 ₽</strong>
-
-                        </div>
-
-                        <button class="btn btn-success btn-lg w-100">
-                            Помочь сейчас
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Правая колонка -->
-            <div class="col-lg-4">
-
-                <div class="card shadow-sm mb-4">
-
-                    <div class="card-body">
-
-                        <h4>О нашем фонде</h4>
-
-                        <p class="text-secondary">
-                            Мы стремимся сделать мир добрее
-                            и поддерживать тех, кто оказался
-                            в сложной жизненной ситуации.
-                        </p>
-
-                        <hr>
-
-                        <h5>Наша деятельность</h5>
-
-                        <p>Помощь семьям</p>
-                        <p>Поддержка детей</p>
-                        <p>Сбор необходимых вещей</p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="card shadow-sm">
-
-                    <!-- КАРТИНКА -->
-                    <img src="images/help3.jpg"
-                         class="card-img-top"
-                         alt="Волонтёры">
-
-                    <div class="card-body">
-
-                        <h5>Станьте волонтёром</h5>
-
-                        <p class="text-secondary">
-                            Ваша помощь может изменить чью-то жизнь.
-                        </p>
-
-                        <button class="btn btn-outline-success w-100">
-                            Подробнее
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- БАННЕР 1 -->
-        <div class="a">
-
-            <div class="card border-danger shadow-lg">
-
-                <div class="card-header bg-danger text-white text-center fw-bold">
-                    РЕКЛАМА
-                </div>
-
-                <!-- МЕСТО ДЛЯ КАРТИНКИ БАННЕРА -->
-                <img src="images/banner1.jpg"
-                     alt="Рекламный баннер">
-
-                <div class="card-body text-center">
-
-                    <h2 class="text-danger fw-bold">
-                        КОНТРАКТНАЯ СЛУЖБА
-                    </h2>
-
-                    <h5>Новые возможности и перспективы</h5>
-
-                    <p class="text-secondary">
-                        Узнайте подробнее об условиях службы.
-                    </p>
-
-                    <button class="btn btn-danger btn-lg w-100">
-                        Подробнее
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- БАННЕР 2 -->
-        <div class="b">
-
-            <div class="card border-danger shadow-lg">
-
-                <div class="card-header bg-danger text-white text-center fw-bold">
-                    РЕКЛАМА
-                </div>
-
-                <!-- МЕСТО ДЛЯ КАРТИНКИ БАННЕРА -->
-                <img src="images/banner2.jpg"
-                     alt="Второй рекламный баннер">
-
-                <div class="card-body text-center">
-
-                    <h2 class="text-danger fw-bold">
-                        СЛУЖБА ПО КОНТРАКТУ
-                    </h2>
-
-                    <h5>Узнайте о возможностях</h5>
-
-                    <p class="text-secondary">
-                        Информация о контрактной службе.
-                    </p>
-
-                    <button class="btn btn-danger btn-lg w-100">
-                        Узнать больше
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- О фонде -->
-    <div id="c" class="bg-white mt-5 py-5">
-
-        <div class="container text-center">
-
-            <h2>О фонде «Добро рядом»</h2>
-
-            <p class="text-secondary">
-                Наша цель — помогать людям и делать добрые дела.
-                Вместе мы можем изменить мир к лучшему.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <!-- Подвал -->
-    <footer class="bg-dark text-white text-center py-4">
-
-        <h5>❤️ Добро рядом</h5>
-
-        <p class="mb-0">
-            © 2026 Благотворительный фонд
-        </p>
-
-        <small class="text-secondary">
-            Сатирический учебный макет. Сборы и суммы вымышлены.
-        </small>
-
-    </footer>
-
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
