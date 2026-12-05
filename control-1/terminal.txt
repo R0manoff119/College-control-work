@@ -1,21 +1,19 @@
-CREATE DATABASE `bookstore`;
-USE `bookstore`;
-
-CREATE TABLE `authors` (
+CREATE TABLE `clients` (
     `id` int unsigned NOT NULL AUTO_INCREMENT,
-    `surname` char(32) NOT NULL,
     `name` char(32) NOT NULL,
-    `patronymic` char(46),
-    `birth_date` date,
+    `surname` char(32) NOT NULL,
+    `telephone` char(14),
     PRIMARY KEY (`id`)
 );
 
-CREATE TABLE `books` (
+CREATE TABLE `orders` (
     `id` int unsigned NOT NULL AUTO_INCREMENT,
-    `id_author` int unsigned,
+    `id_client` int unsigned NOT NULL,
     `name` varchar(100),
-    `description` text,
+    `order_date` date,
+    `price` decimal(10,2),
     PRIMARY KEY (`id`),
-    FOREIGN KEY (`id_author`) REFERENCES `authors` (`id`)
+    FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`)
+    ON UPDATE RESTRICT
+    ON DELETE RESTRICT
 );
-
