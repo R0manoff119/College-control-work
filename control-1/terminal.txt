@@ -1,19 +1,11 @@
-CREATE TABLE `clients` (
-    `id` int unsigned NOT NULL AUTO_INCREMENT,
-    `name` char(32) NOT NULL,
-    `surname` char(32) NOT NULL,
-    `telephone` char(14),
-    PRIMARY KEY (`id`)
-);
-
-CREATE TABLE `orders` (
-    `id` int unsigned NOT NULL AUTO_INCREMENT,
-    `id_client` int unsigned NOT NULL,
-    `name` varchar(100),
-    `order_date` date,
-    `price` decimal(10,2),
-    PRIMARY KEY (`id`),
-    FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`)
-    ON UPDATE RESTRICT
-    ON DELETE RESTRICT
+CREATE TABLE `bookInOrder` (
+    `id_book` int unsigned NOT NULL,
+    `id_order` int unsigned NOT NULL,
+    PRIMARY KEY (`id_book`, `id_order`),
+    FOREIGN KEY (`id_book`) REFERENCES `books` (`id`)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE,
+    FOREIGN KEY (`id_order`) REFERENCES `orders` (`id`)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE
 );
