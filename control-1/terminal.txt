@@ -1,11 +1,23 @@
-CREATE TABLE `bookInOrder` (
-    `id_book` int unsigned NOT NULL,
-    `id_order` int unsigned NOT NULL,
-    PRIMARY KEY (`id_book`, `id_order`),
-    FOREIGN KEY (`id_book`) REFERENCES `books` (`id`)
-    ON UPDATE CASCADE
-    ON DELETE CASCADE,
-    FOREIGN KEY (`id_order`) REFERENCES `orders` (`id`)
-    ON UPDATE CASCADE
-    ON DELETE CASCADE
-);
+var search = document.getElementById("search");
+var people = document.getElementsByClassName("person");
+
+search.addEventListener("input", function() {
+  var word = search.value.toLowerCase();
+
+  for (var i = 0; i < people.length; i++) {
+    var name = people[i].innerText.toLowerCase();
+
+    if (name.includes(word)) {
+      people[i].style.display = "flex";
+    } else {
+      people[i].style.display = "none";
+    }
+  }
+});
+
+
+<input type="text" id="search" placeholder="Поиск клиента">
+
+
+<script src="script.js"></script>
+</body>
