@@ -1,255 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TECH STORE — Магазин электроники</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrangeFarm</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+<body>
+  <div class="page">
+    <aside class="menu">
+      <div class="logo">🍊 OrangeFarm</div>
 
-<body class="bg-light">
+      <input type="text" id="search" placeholder="Поиск клиента">
 
-<!-- Шапка -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
+      <nav>
+        <a class="active" href="#">▦ Главная</a>
+        <a href="#">♧ Клиенты</a>
+        <a href="#">▤ Отчёты</a>
+        <a href="#">◎ Регионы</a>
+        <a href="#">▢ Сообщения</a>
+        <a href="#">♧ Сделки</a>
+        <a href="#">⇩ Экспорт</a>
+      </nav>
 
-        <a class="navbar-brand fw-bold" href="#">TECH STORE</a>
+      <div class="user">
+        <div class="avatar">ГХ</div>
+        <div>
+          <b>Густаво Ксавьер</b>
+          <small>Администратор</small>
+        </div>
+      </div>
 
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+      <a class="bottom" href="#">⚙ Настройки</a>
+      <a class="logout" href="#">⇥ Выйти</a>
+    </aside>
 
-        <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Главная</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#catalog">Каталог</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#about">О нас</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#contacts">Контакты</a>
-                </li>
-            </ul>
+    <main class="content">
+      <h1>Панель управления</h1>
+      <p class="welcome">Добро пожаловать! Здесь собрана основная информация о работе.</p>
+
+      <section class="top">
+        <div class="card stat">
+          <h3>Доходы</h3>
+          <div class="number">15% <span class="up">↗</span></div>
+          <p>Рост по сравнению с прошлой неделей</p>
+          <a href="#">Посмотреть отчёт →</a>
         </div>
 
-    </div>
-</nav>
+        <div class="card stat">
+          <h3>Успешные сделки</h3>
+          <div class="number">96</div>
+          <p>Из 100 сделок завершены успешно</p>
+          <a href="#">Все сделки →</a>
+        </div>
 
+        <div class="card goal">
+          <h3>Цель на квартал</h3>
+          <div class="goal-number">84%</div>
+          <div class="goal-line"><span></span></div>
+          <p>Цель почти достигнута</p>
+        </div>
+      </section>
 
-<!-- Баннер -->
-<div class="container mt-4">
-    <div class="bg-primary text-white rounded p-5 text-center">
+      <section class="middle">
+        <div class="card customers">
+          <div class="head">
+            <h2>Клиенты</h2>
+            <span>Последние добавленные</span>
+          </div>
 
-        <h1 class="display-4 fw-bold">TECH STORE</h1>
-
-        <p class="lead">Современная техника по доступным ценам!</p>
-
-        <a href="#catalog" class="btn btn-light btn-lg">Перейти в каталог</a>
-
-    </div>
-</div>
-
-
-<!-- Категории -->
-<div class="container mt-5">
-
-    <h2 class="text-center mb-4">Наши категории</h2>
-
-    <div class="row text-center">
-
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
-                <h4>Смартфоны</h4>
-                <p>Современные мобильные устройства</p>
+          <div class="person">
+            <div class="face face1">КФ</div>
+            <div>
+              <b>Крис Фридкли</b>
+              <small>Супермаркет «Вилланова»</small>
             </div>
-        </div>
+          </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
-                <h4>Ноутбуки</h4>
-                <p>Для работы, учёбы и игр</p>
+          <div class="person">
+            <div class="face face2">МД</div>
+            <div>
+              <b>Мэгги Джонсон</b>
+              <small>Компания «Оазис Органик»</small>
             </div>
-        </div>
+            <div class="icons">♡ ☆ ✎ ⋮</div>
+          </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
-                <h4>Аксессуары</h4>
-                <p>Всё необходимое для техники</p>
+          <div class="person">
+            <div class="face face3">ГХ</div>
+            <div>
+              <b>Гейл Харри</b>
+              <small>Лучшие фрукты Нью-Йорка</small>
             </div>
-        </div>
+          </div>
 
-    </div>
-</div>
-
-
-<!-- Каталог -->
-<div class="container mt-5" id="catalog">
-
-    <h2 class="text-center mb-4">Популярные товары</h2>
-
-    <div class="row">
-
-        <!-- Товар 1 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-
-                <img src="https://placehold.co/400x250?text=Smartphone" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Samsung Galaxy</h5>
-                    <p class="card-text">Современный смартфон с отличной камерой.</p>
-                    <h4>24 990 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+          <div class="person">
+            <div class="face face4">ДС</div>
+            <div>
+              <b>Дженна Салливан</b>
+              <small>Сеть магазинов «Волмарт»</small>
             </div>
+          </div>
+
+          <a href="#">Все клиенты →</a>
         </div>
 
-        <!-- Товар 2 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
+        <div class="right">
+          <div class="card summary">
+            <h2>Краткая статистика</h2>
 
-                <img src="https://placehold.co/400x250?text=Laptop" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Игровой ноутбук</h5>
-                    <p class="card-text">Мощный ноутбук для игр и работы.</p>
-                    <h4>89 990 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+            <div class="summary-row">
+              <span>Продажи за год</span>
+              <b>96 000</b>
             </div>
-        </div>
 
-        <!-- Товар 3 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-
-                <img src="https://placehold.co/400x250?text=Headphones" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Беспроводные наушники</h5>
-                    <p class="card-text">Качественный звук и удобная посадка.</p>
-                    <h4>5 490 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+            <div class="summary-row">
+              <span>Новых клиентов</span>
+              <b>248</b>
             </div>
-        </div>
 
-        <!-- Товар 4 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-
-                <img src="https://placehold.co/400x250?text=Keyboard" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Игровая клавиатура</h5>
-                    <p class="card-text">Удобная клавиатура с подсветкой.</p>
-                    <h4>3 990 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+            <div class="summary-row">
+              <span>Активных сделок</span>
+              <b>32</b>
             </div>
-        </div>
 
-        <!-- Товар 5 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-
-                <img src="https://placehold.co/400x250?text=Mouse" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Игровая мышь</h5>
-                    <p class="card-text">Точная и удобная компьютерная мышь.</p>
-                    <h4>1 990 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+            <div class="summary-row">
+              <span>Рост дохода</span>
+              <b class="green">+15%</b>
             </div>
-        </div>
+          </div>
 
-        <!-- Товар 6 -->
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-
-                <img src="https://placehold.co/400x250?text=Monitor" class="card-img-top">
-
-                <div class="card-body">
-                    <h5 class="card-title">Игровой монитор</h5>
-                    <p class="card-text">Большой экран с высокой частотой обновления.</p>
-                    <h4>19 990 ₽</h4>
-                    <button class="btn btn-primary w-100">Купить</button>
-                </div>
-
+          <div class="small-cards">
+            <div class="card small">
+              <p>Лучший месяц</p>
+              <h2>Ноябрь</h2>
+              <b>2019 год</b>
             </div>
+
+            <div class="card small">
+              <p>Лучший год</p>
+              <h2>2023</h2>
+              <span>96 тыс. продаж</span>
+            </div>
+
+            <div class="card small">
+              <p>Лучший клиент</p>
+              <div class="face face2">МД</div>
+              <b>Мэгги Джонсон</b>
+              <small>Оазис Органик</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-cards">
+        <div class="card chats">
+          <h2>Сообщения</h2>
+          <p>2 непрочитанных сообщения</p>
+
+          <div class="chat-faces">
+            <span>МД</span>
+            <span>КФ</span>
+            <span>ГХ</span>
+            <span>ДС</span>
+          </div>
+
+          <a href="#">Открыть сообщения →</a>
         </div>
 
-    </div>
-</div>
+        <div class="card states">
+          <h2>Продажи по регионам</h2>
 
+          <div class="state">
+            <b>Нью-Йорк</b>
+            <span>120 тыс.</span>
+          </div>
 
-<!-- Преимущества -->
-<div class="container mt-5" id="about">
+          <div class="state">
+            <b>Массачусетс</b>
+            <span>80 тыс.</span>
+          </div>
 
-    <h2 class="text-center mb-4">Почему выбирают нас?</h2>
+          <div class="state">
+            <b>Нью-Гэмпшир</b>
+            <span>70 тыс.</span>
+          </div>
 
-    <div class="row text-center">
-
-        <div class="col-md-4 mb-3">
-            <h4>🚚 Быстрая доставка</h4>
-            <p>Доставляем товары по всей России.</p>
+          <div class="state">
+            <b>Орегон</b>
+            <span>50 тыс.</span>
+          </div>
         </div>
 
-        <div class="col-md-4 mb-3">
-            <h4>💳 Удобная оплата</h4>
-            <p>Несколько способов оплаты.</p>
+        <div class="card deals">
+          <h2>Новые сделки</h2>
+
+          <div class="deal-list">
+            <span>＋ ФрутТуГоу</span>
+            <span>＋ Маршалл Маркет</span>
+            <span>＋ СиСиЭнТи</span>
+            <span>＋ Мини-маркет Джоаны</span>
+            <span>＋ Литл Бразил Веган</span>
+            <span>＋ Таргет</span>
+            <span>＋ Органик Плейс</span>
+            <span>＋ Морелло</span>
+          </div>
         </div>
+      </section>
+    </main>
+  </div>
 
-        <div class="col-md-4 mb-3">
-            <h4>⭐ Гарантия качества</h4>
-            <p>Гарантия на всю продукцию.</p>
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- Контакты -->
-<div class="container mt-5 mb-5 text-center" id="contacts">
-
-    <h2>Контакты</h2>
-
-    <p>Телефон: +7 (900) 123-45-67</p>
-    <p>Email: techstore@mail.ru</p>
-    <p>Адрес: г. Калининград, Россия</p>
-
-    <button class="btn btn-outline-primary">Связаться с нами</button>
-
-</div>
-
-
-<!-- Подвал -->
-<footer class="bg-dark text-white text-center p-4">
-
-    <h5>TECH STORE</h5>
-
-    <p>© 2026 TECH STORE. Все права защищены.</p>
-
-</footer>
-
-
-<!-- Bootstrap JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
