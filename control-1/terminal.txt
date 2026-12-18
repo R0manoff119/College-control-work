@@ -1,23 +1,99 @@
-var search = document.getElementById("search");
-var people = document.getElementsByClassName("person");
+SELECT
+    Р.Код_рейса,
+    Р.Номер_рейса,
+    М.Пункт_отправления,
+    М.Пункт_назначения
+FROM Рейсы AS Р
+JOIN Маршруты AS М
+ON Р.Код_маршрута = М.Код_маршрута;
 
-search.addEventListener("input", function() {
-  var word = search.value.toLowerCase();
+SELECT
+    П.Фамилия,
+    П.Имя,
+    П.Номер_паспорта,
+    Б.Номер_места
+FROM Пассажиры AS П
+JOIN Билеты AS Б
+ON П.Код_пассажира = Б.Код_пассажира
+JOIN Рейсы AS Р
+ON Б.Код_рейса = Р.Код_рейса
+WHERE Р.Номер_рейса = 'PL101';
 
-  for (var i = 0; i < people.length; i++) {
-    var name = people[i].innerText.toLowerCase();
+SELECT
+    Р.Номер_рейса,
+    COUNT(Б.Код_билета) AS Количество_билетов
+FROM Рейсы AS Р
+LEFT JOIN Билеты AS Б
+ON Р.Код_рейса = Б.Код_рейса
+GROUP BY Р.Код_рейса, Р.Номер_рейса;
 
-    if (name.includes(word)) {
-      people[i].style.display = "flex";
-    } else {
-      people[i].style.display = "none";
-    }
-  }
-});
+SELECT
+    Р.Номер_рейса,
+    COALESCE(SUM(Б.Стоимость), 0) AS Доход
+FROM Рейсы AS Р
+LEFT JOIN Билеты AS Б
+ON Р.Код_рейса = Б.Код_рейса
+GROUP BY Р.Код_рейса, Р.Номер_рейса;
 
+SELECT
+    М.Пункт_отправления,
+    М.Пункт_назначения,
+    COALESCE(SUM(Б.Стоимость), 0) AS Общий_доход
+FROM Маршруты AS М
+LEFT JOIN Рейсы AS Р
+ON М.Код_маршрута = Р.Код_маршрута
+LEFT JOIN Билеты AS Б
+ON Р.Код_рейса = Б.Код_рейса
+GROUP BY
+    М.Код_маршрута,
+    М.Пункт_отправления,
+    М.Пункт_назначения;
 
-<input type="text" id="search" placeholder="Поиск клиента">
+SELECT
+    С.Модель,
+    С.Регистрационный_номер,
+    К.Фамилия,
+    К.Имя
+FROM Самолёты AS С
+LEFT JOIN Командиры_корабля AS К
+ON С.Код_самолета = К.Код_самолета;
 
+SELECT
+    Модель,
+    Дата_выпуска,
+    DATE_ADD(
+        Дата_выпуска,
+        INTERVAL Срок_эксплуатации YEAR
+    ) AS Дата_окончания
+FROM Самолёты;
 
-<script src="script.js"></script>
-</body>
+SELECT
+    П.Фамилия,
+    П.Имя,
+    COUNT(Б.Код_билета) AS Количество_билетов
+FROM Пассажиры AS П
+JOIN Билеты AS Б
+ON П.Код_пассажира = Б.Код_пассажира
+GROUP BY П.Код_пассажира, П.Фамилия, П.Имя
+HAVING COUNT(Б.Код_билета) > 1;
+
+SELECT
+    Номер_рейса,
+    ROUND(
+        TIMESTAMPDIFF(
+            MINUTE,
+            Дата_вылета,
+            Дата_прибытия
+        ) / 60,
+        2
+    ) AS Продолжительность_часов
+FROM Рейсы;
+
+SELECT
+    М.Пункт_отправления,
+    М.Пункт_назначения
+FROM Маршруты AS М
+LEFT JOIN Рейсы AS Р
+ON М.Код_маршрута = Р.Код_маршрута
+WHERE Р.Код_рейса IS NULL;
+
